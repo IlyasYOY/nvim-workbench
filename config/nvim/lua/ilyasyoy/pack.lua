@@ -9,8 +9,12 @@ end
 -- Dev plugins: use local path if it exists, else fall back to GitHub.
 local function ilyasyoy(name, opts)
     opts = opts or {}
+    local projects_dir = vim.env.ILYASYOY_PERSONAL_PROJECTS_DIR
+    if not projects_dir or projects_dir == "" then
+        projects_dir = "~/Projects/IlyasYOY/0_projects"
+    end
     local local_path =
-        vim.fn.expand(opts.path or ("~/Projects/IlyasYOY/" .. name))
+        vim.fn.expand(opts.path or vim.fs.joinpath(projects_dir, name))
 
     if not is_dir(local_path) then
         return gh("IlyasYOY/" .. name)

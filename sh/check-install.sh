@@ -9,7 +9,7 @@ test_root=$(mktemp -d "${TMPDIR:-/tmp}/nvim-workbench-install.XXXXXX")
 trap 'rm -rf "$test_root"' EXIT
 
 test_home="$test_root/home"
-test_projects="$test_home/Projects/IlyasYOY"
+test_projects="$test_home/Projects/IlyasYOY/0_projects"
 test_config="$test_home/.config"
 mkdir -p "$test_projects/dotfiles/config" "$test_config"
 
@@ -21,7 +21,7 @@ ln -s "$test_projects/dotfiles/config/nvim" "$test_config/nvim"
 
 for _ in 1 2; do
     HOME="$test_home" \
-    ILYASYOY_PERSONAL_PROJECTS_DIR="$test_projects" \
+    ILYASYOY_PERSONAL_PROJECTS_DIR='' \
     NVIM_CONFIG_HOME="$test_config/nvim" \
         "$NVIM_WORKBENCH_DIR/sh/install.sh" >/dev/null
 done

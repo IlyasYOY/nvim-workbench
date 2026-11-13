@@ -16,10 +16,11 @@ make install
 ```
 
 This links `config/nvim` to `~/.config/nvim` and clones missing personal
-Neovim plugin repositories under `~/Projects/IlyasYOY`.
+Neovim plugin repositories under `~/Projects/IlyasYOY/0_projects`.
 
 Override those defaults with `NVIM_CONFIG_HOME` and
-`ILYASYOY_PERSONAL_PROJECTS_DIR`.
+`ILYASYOY_PERSONAL_PROJECTS_DIR`. Neovim also uses the project directory to
+load local plugin checkouts.
 
 ## Update
 
