@@ -4,7 +4,7 @@ local ts_moves = require "nvim-treesitter-textobjects.move"
 local ts_context = require "treesitter-context"
 local ts_textobjects = require "nvim-treesitter-textobjects"
 
-ts.install {
+local languages = {
     "bash",
     "c",
     "clojure",
@@ -54,6 +54,10 @@ ts.install {
     "query",
     "ssh_config",
 }
+
+if not vim.g.ilyasyoy_runtime_check then
+    ts.install(languages)
+end
 
 vim.treesitter.language.register("javascript", "tsx")
 vim.treesitter.language.register("typescript.tsc", "tsx")
@@ -147,8 +151,12 @@ vim.api.nvim_create_autocmd("FileType", {
         "vim",
         "yaml",
     },
-    callback = function()
-        vim.treesitter.start()
+    callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match)
+        if not lang or not vim.treesitter.language.add(lang) then
+            return
+        end
+        vim.treesitter.start(args.buf, lang)
 
         setup_selects()
         setup_moves()

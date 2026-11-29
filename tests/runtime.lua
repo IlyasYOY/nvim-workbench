@@ -1,3 +1,5 @@
+assert(vim.v.errmsg == "", "Neovim startup failed: " .. vim.v.errmsg)
+
 for _, command in ipairs {
     "AgentReview",
     "SpellFix",
@@ -55,6 +57,11 @@ for _, server in ipairs {
     assert(not vim.lsp.is_enabled(server), server .. " is still enabled")
 end
 
+local function open_filetype(filetype)
+    vim.api.nvim_set_current_buf(vim.api.nvim_create_buf(true, false))
+    vim.bo.filetype = filetype
+end
+
 for filetype, prefix in pairs {
     go = "Go",
     java = "Java",
@@ -64,30 +71,42 @@ for filetype, prefix in pairs {
     typescript = "TS",
     typescriptreact = "TSX",
 } do
-    vim.cmd.enew()
-    vim.bo.filetype = filetype
+    open_filetype(filetype)
     assert(vim.fn.exists(":" .. prefix .. "ToggleTest") == 0)
     assert(vim.fn.maparg("<localleader>ot", "n") == "")
 end
 
-vim.cmd.enew()
-vim.bo.filetype = "go"
+open_filetype "go"
 assert(vim.fn.exists ":GoTestFunction" == 2)
 assert(vim.fn.exists ":Monotask" == 2)
 assert(vim.fn.exists ":QfStore" == 2)
 
+if vim.treesitter.language.add "go" then
+    vim.api.nvim_buf_set_lines(
+        0,
+        0,
+        -1,
+        false,
+        { "package check", "", "func example() {}" }
+    )
+    vim.api.nvim_win_set_cursor(0, { 1, 0 })
+    vim.cmd "normal ]f"
+    assert(vim.fn.line "." == 3, "Tree-sitter did not jump to the Go function")
+    vim.bo.modified = false
+else
+    assert(vim.fn.maparg("]f", "n") == "", "Go navigation requires a parser")
+end
+
 assert(vim.g.db_ui_save_location == nil)
 assert(vim.fn.isdirectory(vim.fn.getcwd() .. "/sql") == 0)
-vim.cmd.enew()
-vim.bo.filetype = "sql"
+open_filetype "sql"
 assert(vim.bo.omnifunc ~= "vim_dadbod_completion#omni")
-vim.cmd.enew()
 -- A fresh headless run has no downloaded dictionary for Russian.
 vim.api.nvim_clear_autocmds {
     event = "SpellFileMissing",
     group = "nvim.spellfile",
 }
-vim.bo.filetype = "markdown"
+open_filetype "markdown"
 assert(vim.fn.maparg("<leader>nn", "n") == "")
 assert(vim.fn.exists ":ObsNvimNewNote" == 0)
 vim.api.nvim_buf_set_lines(0, 0, -1, false, { "# First", "", "## Second" })
@@ -100,3 +119,4 @@ vim.cmd "enew!"
 assert(vim.fn.maparg("[c", "n") == "", "[c must retain native diff navigation")
 
 dofile(core.resolve_relative_to_workbench "tests/fugitive_oil.lua")
+assert(vim.v.errmsg == "", "Neovim runtime reported an error: " .. vim.v.errmsg)

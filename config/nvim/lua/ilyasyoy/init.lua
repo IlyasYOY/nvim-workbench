@@ -27,14 +27,19 @@ vim.o.exrc = true
 vim.cmd "packadd nvim.difftool"
 vim.cmd "packadd nvim.undotree"
 
-vim.cmd "source ~/.vimrc"
+local vimrc = vim.fn.expand "~/.vimrc"
+if not vim.g.ilyasyoy_runtime_check and vim.fn.filereadable(vimrc) == 1 then
+    vim.cmd.source(vim.fn.fnameescape(vimrc))
+end
 
 vim.opt.completeopt = { "popup", "menu", "preview" }
 
 vim.cmd "highlight WinSeparator guibg=None"
 
 vim.o.spelllang = "ru_ru,en_us"
-vim.o.spellfile = vim.fn.expand "~/.config/nvim/spell/custom.utf-8.add"
+if not vim.g.ilyasyoy_runtime_check then
+    vim.o.spellfile = vim.fn.expand "~/.config/nvim/spell/custom.utf-8.add"
+end
 vim.o.winborder = "rounded"
 
 vim.keymap.set("n", "<localleader>sc", function()

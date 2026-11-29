@@ -50,6 +50,10 @@ make check
 The canonical check runs Luacheck, StyLua, ShellCheck, and an isolated
 headless Neovim startup using the real configuration.
 
+The runtime check copies the configuration into a temporary directory and
+installs its plugins into fresh data by default. Set `XDG_DATA_HOME` to a
+dedicated test data directory to reuse downloaded plugins between runs.
+
 CI pins the runtime check to Neovim 0.12.4. Run the same check locally with:
 
 ```bash

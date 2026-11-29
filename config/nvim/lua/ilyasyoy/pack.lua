@@ -92,7 +92,9 @@ end
 
 vim.api.nvim_create_autocmd("PackChanged", {
     callback = function(ev)
-        install_firenvim(ev)
+        if not vim.g.ilyasyoy_runtime_check then
+            install_firenvim(ev)
+        end
         update_nvim_treesitter(ev)
     end,
 })
@@ -127,6 +129,6 @@ local M = {
 vim.list_extend(M.specs, personal_plugin_specs())
 local active_specs = pack_specs(M.specs)
 
-vim.pack.add(active_specs)
+vim.pack.add(active_specs, { confirm = not vim.g.ilyasyoy_runtime_check })
 
 return M

@@ -19,6 +19,7 @@ vim.defer_fn(function()
             "mdsf",
             "protolint",
         },
+        run_on_start = not vim.g.ilyasyoy_runtime_check,
         start_delay = 0,
     }
 end, 0)
