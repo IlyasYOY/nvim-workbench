@@ -14,35 +14,11 @@ mason.setup {
 vim.defer_fn(function()
     require("mason-tool-installer").setup {
         ensure_installed = {
-            "autopep8",
-            "basedpyright",
-            "bash-language-server",
             "buf",
-            "eslint_d",
-            "gofumpt",
-            "goimports",
             "golangci-lint",
-            "golines",
-            "gopls",
-            "gotestsum",
-            "isort",
-            "jsonlint",
-            "lua-language-server",
-            "markdownlint",
             "mdsf",
-            "prettier",
             "protolint",
-            "pylint",
-            "ruff",
-            "sqlfluff",
-            "stylelint",
-            "stylua",
-            "tinymist",
-            "tsgo",
-            "yamllint",
         },
-        -- luacheck is installed outside Mason because its LuaRocks package
-        -- currently fails to resolve dependencies against Lua 5.5.
         start_delay = 0,
     }
 end, 0)

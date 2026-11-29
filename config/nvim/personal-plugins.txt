@@ -1,5 +1,4 @@
 dispatch-kit.nvim
 markdown-tools.nvim
 qfstore.nvim
-test-toggle.nvim
 theme.nvim

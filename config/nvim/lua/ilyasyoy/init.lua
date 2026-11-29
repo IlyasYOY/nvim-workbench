@@ -37,14 +37,6 @@ vim.o.spelllang = "ru_ru,en_us"
 vim.o.spellfile = vim.fn.expand "~/.config/nvim/spell/custom.utf-8.add"
 vim.o.winborder = "rounded"
 
-vim.diagnostic.config { virtual_text = true }
-
--- Dev things
-
-vim.keymap.set("n", "<leader>d", function()
-    vim.diagnostic.enable(not vim.diagnostic.is_enabled())
-end, { desc = "Toggle diagnostic" })
-
 vim.keymap.set("n", "<localleader>sc", function()
     vim.opt_local.spell = not (vim.opt_local.spell:get())
     vim.notify("spell: " .. tostring(vim.opt_local.spell))

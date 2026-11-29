@@ -13,9 +13,7 @@ lualine.setup {
         icons_enabled = false,
     },
     sections = {
-        lualine_a = {
-            "lsp_status",
-        },
+        lualine_a = {},
         lualine_b = {
             {
                 fugitive_head,

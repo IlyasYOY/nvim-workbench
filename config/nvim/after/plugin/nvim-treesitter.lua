@@ -1,7 +1,6 @@
 local ts = require "nvim-treesitter"
 local ts_select = require "nvim-treesitter-textobjects.select"
 local ts_moves = require "nvim-treesitter-textobjects.move"
-local ts_swaps = require "nvim-treesitter-textobjects.swap"
 local ts_context = require "treesitter-context"
 local ts_textobjects = require "nvim-treesitter-textobjects"
 
@@ -125,24 +124,6 @@ local function setup_moves()
     end, buf_opts)
 end
 
-local function setup_swaps()
-    local buf_opts = { buffer = true }
-
-    vim.keymap.set("n", "<leader>man", function()
-        ts_swaps.swap_next "@parameter.inner"
-    end, buf_opts)
-    vim.keymap.set("n", "<leader>map", function()
-        ts_swaps.swap_previous "@parameter.inner"
-    end, buf_opts)
-
-    vim.keymap.set("n", "<leader>mfn", function()
-        ts_swaps.swap_next "@function.inner"
-    end, buf_opts)
-    vim.keymap.set("n", "<leader>mfp", function()
-        ts_swaps.swap_previous "@function.inner"
-    end, buf_opts)
-end
-
 local ts_group = vim.api.nvim_create_augroup("ilyasyoy-treesitter", {})
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -171,7 +152,6 @@ vim.api.nvim_create_autocmd("FileType", {
 
         setup_selects()
         setup_moves()
-        setup_swaps()
 
         if vim.bo.filetype ~= "markdown" then
             vim.opt_local.indentexpr =
@@ -194,7 +174,3 @@ ts_context.setup {
     max_lines = 1,
     line_numbers = true,
 }
-
-vim.keymap.set("n", "[c", function()
-    ts_context.go_to_context(vim.v.count1)
-end, { silent = true })

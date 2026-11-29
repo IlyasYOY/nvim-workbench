@@ -133,42 +133,6 @@ vim.keymap.set(
 
 vim.keymap.set(
     "n",
-    "<leader>fs",
-    with_fzf(function(fzf)
-        fzf.lsp_document_symbols()
-    end),
-    { desc = "find document symbols" }
-)
-
-vim.keymap.set(
-    "n",
-    "<leader>fS",
-    with_fzf(function(fzf)
-        fzf.lsp_live_workspace_symbols()
-    end),
-    { desc = "find workspace symbols" }
-)
-
-vim.keymap.set(
-    "n",
-    "<leader>fd",
-    with_fzf(function(fzf)
-        fzf.diagnostics_document()
-    end),
-    { desc = "find document diagnostics" }
-)
-
-vim.keymap.set(
-    "n",
-    "<leader>fD",
-    with_fzf(function(fzf)
-        fzf.diagnostics_workspace()
-    end),
-    { desc = "find workspace diagnostics" }
-)
-
-vim.keymap.set(
-    "n",
     "<leader>fm",
     with_fzf(function(fzf)
         fzf.marks()
