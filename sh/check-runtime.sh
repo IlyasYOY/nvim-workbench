@@ -33,7 +33,7 @@ ln -s "$test_config" "$runtime_root/config/nvim"
 
 cd "$runtime_root"
 
-NVIM_APPNAME=nvim \
+REX_SESSION='' REX_BLOCK='' NVIM_APPNAME=nvim \
 ILYASYOY_PERSONAL_PROJECTS_DIR="${ILYASYOY_PERSONAL_PROJECTS_DIR:-$runtime_root/projects}" \
 XDG_CONFIG_HOME="$runtime_root/config" \
 XDG_DATA_HOME="${XDG_DATA_HOME:-$runtime_root/data}" \
