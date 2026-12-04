@@ -11,11 +11,17 @@ end
 vim.env.REX_SESSION = nil
 dofile(config)
 for _, name in ipairs { "Left", "Down", "Up", "Right" } do
-    assert(not vim.fn.maparg("<M-S-" .. name .. ">", "n"):find "RexNavigate")
+    assert(not vim.fn.maparg("<D-M-" .. name .. ">", "n"):find "RexNavigate")
 end
 
 vim.env.REX_SESSION, vim.env.REX_BLOCK = "session:test", "block:test"
 dofile(config)
+for _, name in ipairs { "Left", "Down", "Up", "Right" } do
+    for _, mode in ipairs { "n", "t" } do
+        local previous_key = "<M-S-" .. name .. ">"
+        assert(not vim.fn.maparg(previous_key, mode):find "RexNavigate")
+    end
+end
 local calls = {}
 local system = vim.system
 vim.system = function(argv)
@@ -33,8 +39,8 @@ end
 for _, axis in ipairs { { "vsplit", "Left", "Right" }, { "split", "Up", "Down" } } do
     vim.cmd "only!"
     vim.cmd(axis[1])
-    local near = "<M-S-" .. axis[2] .. ">"
-    local far = "<M-S-" .. axis[3] .. ">"
+    local near = "<D-M-" .. axis[2] .. ">"
+    local far = "<D-M-" .. axis[3] .. ">"
     vim.cmd.wincmd(axis[2] == "Left" and "H" or "K")
     local first = vim.api.nvim_get_current_win()
     press(far)

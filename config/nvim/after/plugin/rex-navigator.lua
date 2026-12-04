@@ -17,7 +17,7 @@ if not ok then
 end
 
 for _, direction in ipairs { "Left", "Down", "Up", "Right" } do
-    local key = "<M-S-" .. direction .. ">"
+    local key = "<D-M-" .. direction .. ">"
     local command = "<Cmd>RexNavigate" .. direction .. "<CR>"
     vim.keymap.set("n", key, command, { silent = true })
     vim.keymap.set("t", key, "<C-\\><C-n>" .. command, { silent = true })
