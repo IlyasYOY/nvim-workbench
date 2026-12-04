@@ -119,4 +119,5 @@ vim.cmd "enew!"
 assert(vim.fn.maparg("[c", "n") == "", "[c must retain native diff navigation")
 
 dofile(core.resolve_relative_to_workbench "tests/fugitive_oil.lua")
+dofile(core.resolve_relative_to_workbench "tests/rex_navigation.lua")
 assert(vim.v.errmsg == "", "Neovim runtime reported an error: " .. vim.v.errmsg)
