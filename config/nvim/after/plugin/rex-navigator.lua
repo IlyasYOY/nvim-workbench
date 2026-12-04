@@ -1,5 +1,12 @@
-if not vim.env.REX_SESSION or vim.env.REX_SESSION == "" then
+local block = vim.env.REX_BLOCK
+if not block or block == "" then
     return
+end
+
+-- Newer Rex shells provide a block ID but no session ID. Rex accepts the
+-- block ID as a session selector, which keeps the handoff scoped to this pane.
+if not vim.env.REX_SESSION or vim.env.REX_SESSION == "" then
+    vim.env.REX_SESSION = block
 end
 
 local ok, err = pcall(function()

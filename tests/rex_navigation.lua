@@ -8,14 +8,16 @@ local control = {}
 for _, key in ipairs { "h", "j", "k", "l" } do
     control[key] = vim.fn.maparg("<C-" .. key .. ">", "n")
 end
-vim.env.REX_SESSION = nil
+vim.env.REX_SESSION, vim.env.REX_BLOCK = "session:unscoped", nil
 dofile(config)
 for _, name in ipairs { "Left", "Down", "Up", "Right" } do
     assert(not vim.fn.maparg("<D-M-" .. name .. ">", "n"):find "RexNavigate")
 end
 
-vim.env.REX_SESSION, vim.env.REX_BLOCK = "session:test", "block:test"
+-- Rex can launch a shell with only REX_BLOCK, as on the current Mac client.
+vim.env.REX_SESSION, vim.env.REX_BLOCK = nil, "block:test"
 dofile(config)
+assert(vim.env.REX_SESSION == vim.env.REX_BLOCK)
 for _, name in ipairs { "Left", "Down", "Up", "Right" } do
     for _, mode in ipairs { "n", "t" } do
         local previous_key = "<M-S-" .. name .. ">"
@@ -57,4 +59,8 @@ for key, before in pairs(control) do
     assert(vim.fn.maparg("<C-" .. key .. ">", "n") == before)
 end
 vim.system = system
+
+vim.env.REX_SESSION = "session:explicit"
+dofile(config)
+assert(vim.env.REX_SESSION == "session:explicit")
 print "Rex split navigation passed"
