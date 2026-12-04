@@ -104,7 +104,6 @@ local M = {
         gh "jamessan/vim-gnupg",
         gh "glacambre/firenvim",
         gh "f-person/auto-dark-mode.nvim",
-        gh "christoomey/vim-tmux-navigator",
         gh "nvim-lualine/lualine.nvim",
         gh "L3MON4D3/LuaSnip",
         gh "williamboman/mason.nvim",
