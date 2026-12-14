@@ -54,10 +54,11 @@ The runtime check copies the configuration into a temporary directory and
 installs its plugins into fresh data by default. Set `XDG_DATA_HOME` to a
 dedicated test data directory to reuse downloaded plugins between runs.
 
-CI pins the runtime check to Neovim 0.12.4. Run the same check locally with:
+CI and release checks use Neovim 0.13.0, the minimum version required by
+`dispatch-kit.nvim` and `markdown-tools.nvim`. Run the same check locally with:
 
 ```bash
-make check NVIM_VERSION=v0.12.4
+make check NVIM_VERSION=v0.13.0
 ```
 
 The selected Neovim archive is cached under the ignored `.test-deps`
